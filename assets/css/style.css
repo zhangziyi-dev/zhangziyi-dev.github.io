@@ -247,7 +247,7 @@ a {
   min-height: calc(100vh - var(--header-h));
   display: grid;
   place-items: center;
-  padding: clamp(40px, 8vh, 96px) clamp(20px, 6vw, 80px);
+  padding: clamp(40px, 8vh, 96px) clamp(20px, 6vw, 80px) clamp(90px, 18vh, 170px);
   overflow: hidden;
   isolation: isolate;
 }
@@ -281,7 +281,7 @@ html[data-theme="night"] .hero__wash {
   max-height: 68vh;
   object-fit: cover;
   color: var(--ink);
-  opacity: .62;
+  opacity: .7;
   pointer-events: none;
 }
 
@@ -390,10 +390,11 @@ html[data-theme="night"] .hero__mountains { opacity: .62; }
 
 .hero__meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  margin-top: clamp(30px, 5vw, 46px);
+  gap: 8px 16px;
+  margin-top: clamp(26px, 4vw, 40px);
   font-size: 13px;
   letter-spacing: .24em;
   color: var(--ink-4);
@@ -408,10 +409,31 @@ html[data-theme="night"] .hero__mountains { opacity: .62; }
 .hero__side {
   align-self: center;
   display: flex;
-  align-items: center;
-  gap: 22px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
   padding-right: clamp(0px, 2vw, 24px);
   animation: fade-up 1.6s var(--ease) both .9s;
+}
+
+.hero__signature {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.hero__cite {
+  writing-mode: vertical-rl;
+  font-family: var(--kai);
+  font-size: 12px;
+  letter-spacing: .2em;
+  color: var(--ink-4);
+  opacity: .9;
 }
 
 .hero__poem {
@@ -422,17 +444,9 @@ html[data-theme="night"] .hero__mountains { opacity: .62; }
   line-height: 2.1;
   letter-spacing: .32em;
   color: var(--ink-2);
-  border-left: 1px solid var(--line);
   padding-left: 22px;
   max-height: 46vh;
-}
-
-.hero__poem cite {
-  display: block;
-  margin-top: .4em;
-  font-size: .72em;
-  font-style: normal;
-  color: var(--ink-4);
+  text-align: start;
 }
 
 .seal {
@@ -455,7 +469,6 @@ html[data-theme="night"] .hero__mountains { opacity: .62; }
   writing-mode: vertical-rl;
   padding: 8px 4px;
   transform: rotate(3deg);
-  align-self: flex-end;
 }
 
 .hero__scroll {
@@ -1385,17 +1398,20 @@ html[data-theme="night"] .article-body blockquote { background: rgba(255, 255, 2
 }
 
 @media (max-width: 720px) {
-  :root { --header-h: 66px; }
+  :root { --header-h: 62px; }
   body { font-size: 16px; }
-  .site-header { gap: 12px; padding: 0 18px; }
-  .brand__name { font-size: 18px; letter-spacing: .1em; }
-  .site-nav { gap: 14px; }
-  .site-nav a { font-size: 14.5px; letter-spacing: .1em; }
-  .theme-toggle { width: 32px; height: 32px; font-size: 13px; }
-  .hero { min-height: 88vh; padding-top: 32px; }
+  .site-header { gap: 10px; padding: 0 14px; }
+  .brand { gap: 9px; }
+  .brand__seal { width: 30px; height: 30px; font-size: 17px; }
+  .brand__name { font-size: 17px; letter-spacing: .08em; }
+  .site-nav { gap: 13px; }
+  .site-nav a { font-size: 14px; letter-spacing: .06em; }
+  .theme-toggle { width: 30px; height: 30px; font-size: 12px; }
+  .hero { min-height: 86vh; padding: 40px 18px 60px; }
   .hero__side { display: none; }
   .hero__title { font-size: clamp(44px, 15vw, 64px); }
-  .hero__sub { letter-spacing: .22em; }
+  .hero__sub { letter-spacing: .22em; font-size: 15px; }
+  .hero__meta { gap: 4px 10px; font-size: 11.5px; letter-spacing: .14em; }
   .hero__scroll { display: none; }
   .section-head { align-items: flex-start; }
   .section-head__left { flex-direction: column; gap: 6px; }
@@ -1404,6 +1420,19 @@ html[data-theme="night"] .article-body blockquote { background: rgba(255, 255, 2
   .poem-card__body { font-size: 14px; letter-spacing: .22em; }
   .essay-card__excerpt { -webkit-line-clamp: 2; }
   .footer-inner { flex-direction: column; align-items: flex-start; }
+  .ci-sheet { flex-direction: column; align-items: center; }
+  .ci-sheet__note { align-self: center; margin-top: 16px; }
+}
+
+@media (max-width: 560px) {
+  .brand__name { display: none; }
+  .site-nav { gap: 11px; }
+  .site-nav a { font-size: 13px; letter-spacing: 0; }
+}
+
+@media (max-width: 380px) {
+  .site-nav { gap: 8px; }
+  .site-nav a { font-size: 12px; }
 }
 
 @media (max-width: 460px) {
